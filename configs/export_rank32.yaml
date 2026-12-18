@@ -1,0 +1,10 @@
+### model
+model_name_or_path: /home/xingxing/models/Qwen3-1.7B
+adapter_name_or_path: /home/xingxing/law-llm/saves/exp_rank32
+template: qwen3
+
+### export
+export_dir: /home/xingxing/law-llm/saves/qwen3-1.7B-law-rank32
+export_size: 2
+export_device: cpu
+export_legacy_format: false

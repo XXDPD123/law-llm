@@ -1,0 +1,32 @@
+### model
+model_name_or_path: /home/xingxing/law-llm/saves/qwen3-1.7B-law-rank32   # SFT合并后的冠军,从这里继续学偏好
+
+### method
+stage: dpo
+do_train: true
+finetuning_type: lora
+lora_rank: 8
+lora_target: all
+pref_beta: 0.1
+pref_loss: sigmoid
+
+### dataset
+dataset: law_exam_dpo
+dataset_dir: /home/xingxing/LLaMA-Factory/data
+template: qwen3
+cutoff_len: 1024
+
+### output
+output_dir: /home/xingxing/law-llm/saves/law_dpo
+logging_steps: 10
+plot_loss: true
+report_to: none
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-6      # DPO专用小步:SFT的1/20,防止遗忘
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_steps: 12          # 125总步数×10%≈12(当年SFT同款坑:warmup_ratio不被认)
+bf16: true
